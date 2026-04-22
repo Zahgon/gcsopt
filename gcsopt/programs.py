@@ -140,12 +140,7 @@ class ConvexProgram:
         self.binary_variable = cp.Variable()
 
     def add_variable(self, shape, **kwargs):
-        for attribute in kwargs:
-            if not attribute in self.supported_attributes:
-                raise ValueError(f"Attribute {attribute} is not supported.")
-        variable = cp.Variable(shape, **kwargs)
-        self.variables.append(variable)
-        return variable
+        pass
     
     def _check_variables_are_defined(self, variables, defined_variables=None):
         if defined_variables is None:

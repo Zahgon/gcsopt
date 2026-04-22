@@ -46,12 +46,10 @@ class Graph:
             raise ValueError(f"Edge with name {name} is aleady defined.")
     
     def add_vertex(self, name, *args, **kwargs):
-        self.ensure_vertex_name_available(name)
-        return self._add_vertex(name, *args, **kwargs)
+        pass
 
     def add_edge(self, tail, head, *args, **kwargs):
-        self.ensure_edge_name_available(tail.name, head.name)
-        return self._add_edge(tail, head, *args, **kwargs)
+        pass
 
     def _add_vertex(self, name, *args, **kwargs):
         """
@@ -80,23 +78,13 @@ class Graph:
         raise ValueError(f"There is no vertex with name {name}.")
 
     def get_edge(self, tail_name, head_name):
-        name = (tail_name, head_name)
-        if not self.directed:
-            name_set = set(name)
-        for edge in self.edges:
-            if self.directed:
-                if edge.name == name:
-                    return edge
-            else:
-                if set(edge.name) == name_set:
-                    return edge
-        raise ValueError(f"No edge found with name {name}.")
+        pass
 
     def vertex_index(self, vertex):
         return self.vertices.index(vertex)
 
     def edge_index(self, edge):
-        return self.edges.index(edge)
+        pass
     
     def _incoming_edge_indices(self, vertices):
         if not isinstance(vertices, Iterable):
@@ -148,41 +136,37 @@ class Graph:
         return [k for k, edge in enumerate(self.edges) if is_induced(edge, vertices)]
     
     def _incoming_edges(self, vertices):
-        return [self.edges[k] for k in self._incoming_edge_indices(vertices)]
+        pass
 
     def incoming_edges(self, vertices):
         """
         Return edges that are incoming to `vertices` (i.e., edges whose head is
         in `vertices` but tail is not).
         """
-        if not self.directed:
-            raise ValueError("Incoming edges cannot be computed for undirected graphs.")
-        return self._incoming_edges(vertices)
+        pass
 
     def _outgoing_edges(self, vertices):
-        return [self.edges[k] for k in self._outgoing_edge_indices(vertices)]
+        pass
     
     def outgoing_edges(self, vertices):
         """
         Return edges that are outgoing from `vertices` (i.e., edges whose tail
         is in `vertices` but head is not).
         """
-        if not self.directed:
-            raise ValueError("Outgoing edges cannot be computed for undirected graphs.")
-        return self._outgoing_edges(vertices)
+        pass
         
     def incident_edges(self, vertices):
         """
         Return edges that are incident with `vertices` (either incoming or
         outgoing).
         """
-        return self._incoming_edges(vertices) + self._outgoing_edges(vertices)
+        pass
     
     def induced_edges(self, vertices):
         """
         Return edges that have both ends in `vertices`.
         """
-        return [self.edges[k] for k in self.induced_edge_indices(vertices)]
+        pass
 
     def num_vertices(self):
         """
@@ -203,20 +187,16 @@ class Graph:
         return np.array([edge.binary_variable for edge in self.edges])
     
     def vertex_binary_values(self):
-        return np.array([vertex.binary_variable.value for vertex in self.vertices])
+        pass
 
     def edge_binary_values(self):
-        return np.array([edge.binary_variable.value for edge in self.edges])
+        pass
     
     def add_disjoint_subgraph(self, graph):
-        for vertex in graph.vertices:
-            self.append_vertex(vertex)
-        for edge in graph.edges:
-            self.append_edge(edge)
+        pass
     
     def graphviz(self):
-        from gcsopt.plot_utils import graphviz_graph
-        return graphviz_graph(self)
+        pass
 
 class GraphOfConicSets(Graph):
 
@@ -224,38 +204,28 @@ class GraphOfConicSets(Graph):
         super().__init__(directed)
 
     def _add_vertex(self, name, size, id_to_range=None):
-        vertex = ConicVertex(name, size, id_to_range)
-        self.vertices.append(vertex)
-        return vertex
+        pass
 
     def _add_edge(self, tail, head, size, id_to_range=None):
-        edge = ConicEdge(tail, head, size, id_to_range)
-        self.edges.append(edge)
-        return edge
+        pass
     
     def solve_shortest_path(self, source, target, binary=True, tol=1e-4, **kwargs):
-        if self.directed:
-            shortest_path(self, source, target, binary, tol, **kwargs)
-        else:
-            raise NotImplementedError
+        pass
 
     def solve_traveling_salesman(self, subtour_elimination=True, binary=True, tol=1e-4, **kwargs):
-        return traveling_salesman(self, subtour_elimination, binary, tol, **kwargs)
+        pass
     
     def solve_facility_location(self, binary=True, tol=1e-4, **kwargs):
-        if self.directed:
-            facility_location(self, binary, tol, **kwargs)
-        else:
-            raise ValueError("Graph must be directed for facility location problem.")
+        pass
     
     def solve_minimum_spanning_tree(self, root=None, subtour_elimination=True, binary=True, tol=1e-4, **kwargs):
         """
         Parameter root is ignored for undirected graphs.
         """
-        return minimum_spanning_tree(self, root, subtour_elimination, binary, tol, **kwargs)
+        pass
     
     def solve_from_ilp(self, ilp_constraints, binary=True, tol=1e-4, **kwargs):
-        from_ilp(self, ilp_constraints, binary, tol, **kwargs)
+        pass
 
 class GraphOfConvexSets(Graph):
 
@@ -263,14 +233,10 @@ class GraphOfConvexSets(Graph):
         super().__init__(directed)
         
     def _add_vertex(self, name):
-        vertex = ConvexVertex(name)
-        self.vertices.append(vertex)
-        return vertex
+        pass
 
     def _add_edge(self, tail, head):
-        edge = ConvexEdge(tail, head)
-        self.edges.append(edge)
-        return edge
+        pass
 
     def to_conic(self):
 
@@ -317,99 +283,37 @@ class GraphOfConvexSets(Graph):
                     variable.value = conic_edge.get_convex_variable_value(variable, conic_edge.x.value)
     
     def solve_shortest_path(self, source, target, binary=True, tol=1e-4, **kwargs):
-        conic_graph = self.to_conic()
-        conic_source = conic_graph.get_vertex(source.name)
-        conic_target = conic_graph.get_vertex(target.name)
-        conic_graph.solve_shortest_path(conic_source, conic_target, binary, tol, **kwargs)
-        self._set_solution(conic_graph)
+        pass
 
     def solve_traveling_salesman(self, subtour_elimination=True, binary=True, tol=1e-4, **kwargs):
-        conic_graph = self.to_conic()
-        conic_graph.solve_traveling_salesman(subtour_elimination, binary, tol, **kwargs)
-        self._set_solution(conic_graph)
+        pass
     
     def solve_facility_location(self, binary=True, tol=1e-4, **kwargs):
-        conic_graph = self.to_conic()
-        conic_graph.solve_facility_location(binary, tol, **kwargs)
-        self._set_solution(conic_graph)
+        pass
     
     def solve_minimum_spanning_tree(self, root=None, subtour_elimination=True, binary=True, tol=1e-4, **kwargs):
         """
         Parameter root is ignored for undirected graphs.
         """
-        conic_graph = self.to_conic()
-        conic_root = conic_graph.get_vertex(root.name) if root else None
-        conic_graph.solve_minimum_spanning_tree(conic_root, subtour_elimination, binary, tol, **kwargs)
-        self._set_solution(conic_graph)
+        pass
     
     def solve_from_ilp(self, ilp_constraints, binary=True, tol=1e-4, **kwargs):
-        conic_graph = self.to_conic()
-        conic_graph.solve_from_ilp(ilp_constraints, binary, tol, **kwargs)
-        self._set_solution(conic_graph)
+        pass
 
     # TODO: try to reuse the following method for all the graph problems.
     # TODO: add the following method also to the conic graph.
     def solve_shortest_path_with_rounding(self, source, target, rounding_fn, tol=1e-4, **kwargs):
-        binary = False
-        self.solve_shortest_path(source, target, binary, tol, **kwargs)
-        restriction = rounding_fn(self, source, target)
-        return restriction
+        pass
 
     def solve_convex_restriction(self, vertices, edges, **kwargs):
         """
         Solves convex program obtained by discarding all the vertices and edges
         that are not in the given lists.
         """
-
-        # Check that given vertices and edges form a valid subgraph.
-        for vertex in vertices:
-            if vertex not in self.vertices:
-                raise ValueError("Vertices are not a subset of the graph vertices.")
-        for edge in edges:
-            if edge.tail not in vertices or edge.head not in vertices:
-                raise ValueError("Given vertices and edges do not form a subgraph.")
-
-        # Assemble convex program.
-        cost = 0
-        constraints = []
-        for vertex in vertices:
-            cost += vertex.cost
-            constraints.extend(vertex.constraints)
-        for edge in edges:
-            cost += edge.cost
-            constraints.extend(edge.constraints)
-
-        # Solve convex program.
-        prob = cp.Problem(cp.Minimize(cost), constraints)
-        prob.solve(**kwargs)
-
-        # Set problem value and stats.
-        self.value = prob.value
-        self.status = prob.status
-        self.solver_stats = prob.solver_stats
-
-        # Set vertex variable values.
-        for vertex in self.vertices:
-            if vertex in vertices:
-                vertex.binary_variable.value = 1
-            else:
-                vertex.binary_variable.value = 0
-                for variable in vertex.variables:
-                    variable.value = None
-
-        # Set edge variable values.
-        for edge in self.edges:
-            if edge in edges:
-                edge.binary_variable.value = 1
-            else:
-                edge.binary_variable.value = 0
-                for variable in edge.variables:
-                    variable.value = None
+        pass
 
     def plot_2d(self, **kwargs):
-        from gcsopt.plot_utils import plot_2d_graph
-        return plot_2d_graph(self, **kwargs)
+        pass
 
     def plot_2d_solution(self):
-        from gcsopt.plot_utils import plot_2d_solution
-        return plot_2d_solution(self)
+        pass
